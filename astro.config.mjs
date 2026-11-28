@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { site as siteConfig } from './src/config/site.ts';
+import { sectionInNav } from './src/config/site.ts';
 
 /**
  * Dev and `astro build` redirects. Cloudflare production uses `public/_redirects`,
@@ -133,8 +133,7 @@ export default defineConfig({
         if (/\/contact\/(thanks|error)\/$/.test(path)) return false;
         // Sections switched off in site.ts stay out of the sitemap (and are
         // noindexed by LocationLayout) until they go live.
-        if (!siteConfig.shop.inNav && /^\/[^/]+\/shop\//.test(path)) return false;
-        if (!siteConfig.community.inNav && /^\/[^/]+\/our-community\//.test(path)) return false;
+        if (!sectionInNav(path)) return false;
         return true;
       },
     }),
