@@ -1,4 +1,4 @@
-import { showOffNav, site } from '../config/site';
+import { gatedLinks, showOffNav, site } from '../config/site';
 import type { Location } from '../config/types';
 import { servicesFor } from './services';
 
@@ -20,9 +20,10 @@ export interface NavItem {
  * location's slug, so each office reads as a standalone site.
  *
  * Massage is a child of Our Care, and only at offices that offer it.
- * Shop is the same for every office. `inNav` turns Gather & Grow and Shop
- * off in production. The dev server and non-production Cloudflare branches
- * keep the gray link. `CF_PAGES_BRANCH` is set for the Pages build.
+ * Shop is the same for every office. `inNav` turns Gather & Grow, each of
+ * its children, and Shop off in production. The dev server and
+ * non-production Cloudflare branches keep a turned-off link, in gray.
+ * `CF_PAGES_BRANCH` is set for the Pages build.
  */
 export async function buildNav(location: Location): Promise<NavItem[]> {
   const services = await servicesFor(location);
@@ -50,13 +51,11 @@ export async function buildNav(location: Location): Promise<NavItem[]> {
   ];
 
   if (site.community.inNav || offNav) {
+    const children = gatedLinks(base, site.community.items, offNav);
     items.push({
       label: 'Gather & Grow',
-      href: `${base}/our-community/`,
-      children: [
-        { label: 'What’s Happening at VFC', href: `${base}/our-community/classes-events/` },
-        { label: 'Community Partners', href: `${base}/our-community/community-partners/` },
-      ],
+      href: `${base}${site.community.path}`,
+      ...(children.length > 0 ? { children } : {}),
       devOnly: !site.community.inNav,
     });
   }

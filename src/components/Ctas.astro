@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { sectionInNav } from '../config/site';
 import { applyTokens } from '../lib/tokens';
 
 interface Cta {
@@ -16,12 +17,20 @@ interface Props {
 }
 
 const { ctas = [], tokens, class: className } = Astro.props;
+// A button that points at a section with `inNav: false` would publish that
+// page from a live one. Phone and message buttons are not section links.
+const visible = ctas.filter((cta) => {
+  if (cta.action === 'phone' || cta.action === 'message') return true;
+  const href = applyTokens(cta.href, tokens);
+  if (!href.startsWith('/')) return true;
+  return sectionInNav(href);
+});
 ---
 
 {
-  ctas.length > 0 && (
+  visible.length > 0 && (
     <div class:list={['ctas', className]}>
-      {ctas.map((cta) => {
+      {visible.map((cta) => {
         let href = applyTokens(cta.href, tokens);
         const phone = cta.action === 'phone';
         const message = cta.action === 'message';

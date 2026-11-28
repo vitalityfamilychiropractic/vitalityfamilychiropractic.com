@@ -70,7 +70,7 @@ verification UI back.
 | --- | --- |
 | Office facts: address, hours, prices, team order, lead, booking, aliases | `src/config/locations.ts` |
 | Photo catalog and WebP widths | `src/config/photos.ts` |
-| Brand name, logo, default analytics, shop nav | `src/config/site.ts` (`shop.inNav`) |
+| Brand name, logo, default analytics, shop and Gather & Grow nav | `src/config/site.ts` (`shop.inNav`, `community.inNav`, `community.items`) |
 | Shared page sections | `src/content/pages/*.md` |
 | Shop catalog | `src/content/pages/shop.md` (`products`). Images in `public/assets/img/shop/` |
 | Community partners | `src/content/pages/partners.md`. Each partner's `locations` names the offices |
@@ -132,7 +132,9 @@ stand-ins until a real store URL is ready. Do not guess one. `shop.inNav` in
 `src/config/site.ts` turns the item on or off for every office. While that is
 false, production menus omit it. The dev server and any Cloudflare Pages
 branch other than `main` still show the link in gray. Gather & Grow follows
-the same rule through `community.inNav`.
+the same rule through `community.inNav`. Each entry in `community.items` has
+its own `inNav`. What’s Happening at VFC is on. Community Partners is off, so
+production menus omit it and its pages stay out of search.
 
 There is no Our Values page. `/our-values/` and `/{office}/our-values/`
 redirect to the office home. Old Jekyll paths (`/specialties/pregnancy-care/`,

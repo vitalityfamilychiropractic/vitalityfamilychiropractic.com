@@ -86,7 +86,10 @@ Massage is a child of Our Care, and only at offices that list it in
 to `/{office}/shop/`. Turn it on or off with `shop.inNav` in `src/config/site.ts`.
 While that is false, production menus omit it. The dev server and any
 Cloudflare Pages branch other than `main` still show it in gray. Gather &
-Grow follows the same rule through `community.inNav`.
+Grow follows the same rule through `community.inNav`. Each child under
+`community.items` has its own `inNav`. What’s Happening at VFC is on.
+Community Partners is off, so production menus omit it and its pages stay
+out of search.
 
 Old paths such as `/specialties/`, `/team/`, `/pricing/`, and `/our-values/`
 redirect. Astro redirects are in `astro.config.mjs` (one key per path).
