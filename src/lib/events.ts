@@ -5,10 +5,20 @@
  * visit through /api/events, not during the static build.
  */
 
+import { eventDescription, type DescriptionPart } from './event-description';
+
+export type { DescriptionPart };
+
 export interface CalendarEvent {
   id: string;
   title: string;
+  /** Visible description, with line breaks and no HTML. */
   description: string;
+  /**
+   * The same description, split into runs the page can turn into text and links.
+   * A run with `href` is an http(s) link. This is not HTML.
+   */
+  descriptionParts: DescriptionPart[];
   /** Inclusive start, as an ISO timestamp. */
   start: string;
   /** Exclusive end for all-day events, as an ISO timestamp. */
@@ -42,6 +52,7 @@ interface RawEvent {
   cancelled: boolean;
   title: string;
   description: string;
+  descriptionParts: DescriptionPart[];
   start: Date;
   end: Date;
   allDay: boolean;
@@ -138,7 +149,7 @@ function parseEvents(ics: string, calendarZone: string): RawEvent[] {
       recurrenceId: recurrence ? parseWhen(recurrence, start.timeZone).date : undefined,
       cancelled: valueOf(props, 'STATUS').toUpperCase() === 'CANCELLED',
       title: unescapeText(valueOf(props, 'SUMMARY')).trim(),
-      description: plainDescription(valueOf(props, 'DESCRIPTION')),
+      ...described(valueOf(props, 'DESCRIPTION')),
       start: start.date,
       end,
       allDay: start.allDay,
@@ -183,22 +194,9 @@ function unescapeText(value: string): string {
   return value.replace(/\\n/gi, '\n').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\');
 }
 
-/** Google often stores the description as a small HTML fragment. */
-function plainDescription(value: string): string {
-  return unescapeText(value)
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
-    .replace(/<\/?p[^>]*>/gi, '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+function described(value: string): { description: string; descriptionParts: DescriptionPart[] } {
+  const result = eventDescription(unescapeText(value));
+  return { description: result.text, descriptionParts: result.parts };
 }
 
 function parseWhen(prop: Prop, fallbackZone: string): { date: Date; allDay: boolean; timeZone: string } {
@@ -499,6 +497,7 @@ function toCard(event: RawEvent, index: number): CalendarEvent {
     id: `event-${index + 1}`,
     title: event.title || 'Untitled event',
     description: event.description,
+    descriptionParts: event.descriptionParts,
     start: event.start.toISOString(),
     end: event.end.toISOString(),
     allDay: event.allDay,
