@@ -480,7 +480,10 @@ section { position: relative; }
 .ev-date { margin: 0 0 .45rem; font: 800 .74rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--rose); }
 .ev-card h3 { font-size: clamp(1.35rem, 1.2rem + .4vw, 1.7rem); margin-bottom: .3rem; }
 .ev-time { margin: 0 0 .75rem; font-weight: 750; color: var(--slate); }
-.ev-desc { margin: 0; color: var(--ink-2); font-size: .98rem; white-space: pre-line; }
+.ev-desc { margin: 0; color: var(--ink-2); font-size: .98rem; white-space: pre-line; overflow-wrap: break-word; }
+.ev-desc a, .ev-desc a:visited { color: var(--slate); font-weight: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.ev-desc a:hover { color: var(--slate-2); }
+.ev-desc strong { color: inherit; }
 .ev-empty { text-align: center; color: var(--ink-2); margin: 1.4rem 0 0; }
 @media (prefers-reduced-motion: reduce) { .ev-track { scroll-behavior: auto; } }
 

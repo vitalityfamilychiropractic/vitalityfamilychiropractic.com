@@ -89,6 +89,49 @@
   }));
 
   // Upcoming events, read from this office's calendar on each visit.
+  // Descriptions arrive as text runs. Anchors are built here so calendar HTML
+  // is never inserted into the page.
+  const httpUrl = (value) => {
+    if (typeof value !== "string" || !/^https?:\/\//i.test(value)) return "";
+    if (/[\u0000-\u0020"'<>\\]/.test(value)) return "";
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+      if (!url.hostname || url.hostname.indexOf(".") < 0) return "";
+      return value;
+    } catch (e) {
+      return "";
+    }
+  };
+  const appendDescriptionRun = (parent, part) => {
+    if (!part || typeof part.text !== "string" || !part.text) return false;
+    let node = d.createTextNode(part.text);
+    if (part.strong === true) {
+      const strong = d.createElement("strong");
+      strong.append(node);
+      node = strong;
+    }
+    if (part.italic === true) {
+      const em = d.createElement("em");
+      em.append(node);
+      node = em;
+    }
+    const href = httpUrl(part.href);
+    if (href) {
+      const link = d.createElement("a");
+      link.setAttribute("href", href);
+      link.append(node);
+      let external = true;
+      try { external = new URL(href).origin !== location.origin; } catch (e) { external = true; }
+      if (external) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      node = link;
+    }
+    parent.append(node);
+    return true;
+  };
   const eventCard = (event, index) => {
     const card = d.createElement("article");
     card.className = "ev-card";
@@ -110,7 +153,10 @@
     if (event.description) {
       const desc = d.createElement("p");
       desc.className = "ev-desc";
-      desc.textContent = event.description;
+      const parts = Array.isArray(event.descriptionParts) ? event.descriptionParts : null;
+      let wrote = false;
+      if (parts) for (const part of parts) wrote = appendDescriptionRun(desc, part) || wrote;
+      if (!wrote) desc.textContent = typeof event.description === "string" ? event.description : "";
       card.append(desc);
     }
     return card;
