@@ -11,7 +11,7 @@ facts:
   - "<strong>She's exceptionally talented in very specific ways.</strong> She can perfectly fold a fitted sheet and find everyone's missing Aggie ring. Everyone's except her own."
   - "<strong>She has serious beverage commitment issues.</strong> Why finish one drink when you could start three? Her house, car, and office are, in her own words, a graveyard of half-finished beverages."
   - "<strong>She has a few non-negotiables in life.</strong> Christmas decorating begins November 1st, steak should be perfectly rare, and there's always room for one more book. Her two cats, Jeff and Billie, are just along for the ride (and occasionally steal her needlepoint supplies)."
-photo: "portrait-mikah"
+photo: "portrait-allie"
 ---
 
 If you've ever gone into Target for one thing and left an hour later because you ran into everyone you know, you and Dr. Allie Browning are going to get along just fine.
