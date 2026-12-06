@@ -88,6 +88,12 @@ export const photos: Record<string, Photo> = {
     widths: [480, 800, 1200],
     position: "50% 35%",
   },
+  "portrait-allie": {
+    src: "/assets/img/team/portrait-allie-1200.jpg",
+    alt: "Allie smiling in front of a stone wall",
+    widths: [480, 800, 1200],
+    position: "50% 28%",
+  },
   "portrait-candice": {
     src: "/assets/img/team/portrait-candice-1200.jpg",
     alt: "Candice smiling in front of a stone wall",
