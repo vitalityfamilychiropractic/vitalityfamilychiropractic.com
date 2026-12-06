@@ -143,8 +143,8 @@ export const locations: Location[] = [
       { day: 'Sunday', blocks: [], note: 'Closed' },
     ],
     services: ['prenatal', 'newborn-infant', 'pediatric', 'adult-family', 'massage-therapy'],
-    team: ['mikah', 'christie', 'yvonne', 'mikayla', 'candice'],
-    lead: 'christie',
+    team: ['mikah', 'allie', 'christie', 'candice', 'yvonne', 'mikayla'],
+    lead: 'mikah',
     areaServed: [
       'College Station',
       'Bryan',
