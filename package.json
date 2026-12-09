@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
     "typescript": "^5.7.3"
   },
   "overrides": {
@@ -29,6 +29,6 @@
   "trustedDependencies": ["esbuild", "sharp", "workerd"],
   "type": "module",
   "devDependencies": {
-    "wrangler": "^4.165.0"
+    "wrangler": "^4.171.0"
   }
 }
